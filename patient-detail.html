@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病患儀表板 - v60.0</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header><h1 id="patientNameHeader">載入中...</h1></header>
+    <main>
+        <div class="tab-nav btn-group">
+            <button class="btn selected" data-tab="basicInfo">基本資料</button>
+            <button class="btn" data-tab="billing">繳費</button>
+            <button class="btn" data-tab="booking">約診</button>
+            <button class="btn" data-tab="appointments">約診紀錄</button>
+            <button class="btn" data-tab="emr">病歷</button>
+        </div>
+        
+        <div id="basicInfo" class="tab-content active">
+            <div class="info-grid editable">
+                <div class="grid-item-vertical"><strong>姓名:</strong><input type="text" data-field="name"></div>
+                <div class="grid-item-vertical"><strong>生日:</strong><input type="date" data-field="birthday" id="patientBirthday"></div>
+                <div class="grid-item-vertical"><strong>年齡:</strong><span id="patientAge" class="info-text">--</span></div>
+                <div class="grid-item-vertical">
+                    <strong>性別:</strong>
+                    <select id="genderSelect" data-field="gender">
+                        <option value="">-- 請選擇 --</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="grid-item-vertical"><strong>身分證號:</strong><input type="text" data-field="idNumber" id="idNumberInput"></div>
+                <div class="grid-item-vertical"><strong>職業:</strong><input type="text" data-field="occupation"></div>
+                <div class="grid-item-vertical"><strong>手機:</strong><input type="tel" data-field="phone"></div>
+                <div class="grid-item-vertical"><strong>手機備註:</strong><input type="text" data-field="mobileNotes"></div>
+                <div class="grid-item-vertical"><strong>家用電話:</strong><input type="tel" data-field="homePhone"></div>
+                <div class="grid-item-vertical"><strong>家用電話備註:</strong><input type="text" data-field="homePhoneNotes"></div>
+                <div class="grid-full-width grid-item-vertical"><strong>地址:</strong><input type="text" data-field="address"></div>
+                <div class="grid-full-width grid-item-vertical"><strong>介紹人:</strong><input type="text" data-field="referral"></div>
+                <div class="grid-full-width grid-item-vertical"><strong>過敏史:</strong><textarea data-field="allergies" placeholder="若無過敏史請留空"></textarea></div>
+                <div class="grid-full-width grid-item-vertical"><strong>患者備註:</strong><textarea data-field="patientNotes"></textarea></div>
+            </div>
+            <div class="info-actions"><button id="saveBtn" class="btn btn-primary">更新資料</button></div>
+        </div>
+
+        <div id="billing" class="tab-content">
+            <h3>帳務處理</h3>
+            <div id="billingSelector" class="form-group"><label for="appointmentForBilling">請選擇要處理帳務的看診紀錄：</label><select id="appointmentForBilling"></select></div>
+            <div id="billingForm" class="info-grid" style="display: none;"><input type="hidden" id="billingAppointmentId"><input type="hidden" id="paymentMethodHidden"><div class="billing-status-display"><strong>目前狀態:</strong><span id="billingStatus" class="status-badge"></span></div><div><label for="billingAmount">應收金額</label><input type="number" id="billingAmount" placeholder="例如: 250"></div><div class="form-group grid-full-width"><label>付款方式</label><div id="paymentMethodGroup" class="btn-group"><button type="button" class="btn selected" data-value="現金">現金</button><button type="button" class="btn" data-value="信用卡">信用卡</button><button type="button" class="btn" data-value="電子支付">電子支付</button></div></div><div class="grid-full-width"><label for="billingNotes">備註</label><input type="text" id="billingNotes" placeholder="（選填）"></div><div class="grid-full-width info-actions"><button id="saveBillingBtn" class="btn btn-secondary">儲存帳務</button><button id="markAsPaidBtn" class="btn btn-success">標記為已付款</button><button id="printReceiptBtn" class="btn btn-primary" disabled>列印收據</button></div></div>
+            <div id="noBillableAppointments" class="placeholder-text" style="display: none;">目前沒有「看診完」的紀錄可進行帳務處理。</div>
+        </div>
+        
+        <div id="booking" class="tab-content">
+             <div class="form-layout" id="inPlaceBookingForm">
+                <input type="hidden" id="bookingDepartment" required>
+                <input type="hidden" id="bookingDoctor" required>
+                <input type="hidden" id="bookingSession" required>
+                <div class="form-group"><label>1. 選擇日期</label><div class="date-navigator"><button id="bookingBtnPrevMonth" class="btn btn-sm"> &lt;&lt; </button><button id="bookingBtnPrevDay" class="btn btn-sm"> &lt; </button><input type="date" id="bookingDate"><button id="bookingBtnNextDay" class="btn btn-sm"> &gt; </button><button id="bookingBtnNextMonth" class="btn btn-sm"> &gt;&gt; </button></div></div>
+                <div class="form-group"><label>2. 選擇科別</label><div id="bookingDepartmentGroup" class="btn-group"><button type="button" class="btn" data-value="中醫內科">中醫內科</button><button type="button" class="btn" data-value="傷科">傷科</button></div></div>
+                <div class="form-group"><label>3. 選擇醫師</label><div id="bookingDoctorGroup" class="btn-group"><p class="placeholder-text">請先選擇科別</p></div></div>
+                <div class="form-group"><label>4. 選擇時段</label><div id="bookingSessionGroup" class="btn-group"><button type="button" class="btn" data-value="上午">上午 (09-12)</button><button type="button" class="btn" data-value="下午">下午 (14-17)</button><button type="button" class="btn" data-value="晚上">晚上 (18-21)</button></div></div>
+                <div class="info-actions">
+                    <button type="submit" id="submitInPlaceBookingCounter" class="btn btn-primary">現場預約</button>
+                    <button type="submit" id="submitInPlaceBookingPhone" class="btn btn-secondary">電話預約</button>
+                </div>
+             </div>
+        </div>
+
+        <div id="appointments" class="tab-content"><h3>歷史約診</h3><div class="table-wrapper"><table><thead><tr><th>日期</th><th>科別/醫師</th><th>狀態 / 操作</th></tr></thead><tbody id="appointmentHistory"></tbody></table></div></div>
+        <div id="emr" class="tab-content"><h3>歷史病歷</h3><div class="table-wrapper"><table><thead><tr><th>看診日期</th><th>科別/醫師</th><th>主訴</th><th>操作</th></tr></thead><tbody id="emrHistory"></tbody></table></div></div>
+    </main>
+    <script type="module" src="/patient-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>櫃檯 - v65.1</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module">
+        import { protectPage } from './auth_guard.js';
+        protectPage('counter'); // 此頁面需要 'counter' 角色
+    </script>
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="v10-control-panel">
+                <div class="search-and-add">
+                    <button id="addPatientBtn" class="btn btn-primary">新增患者</button>
+                    <div class="search-box">
+                        <input type="search" id="globalSearchInput" placeholder="搜尋病患 (姓名/手機/身分證)">
+                        <div id="liveSearchResults" class="live-search-results"></div>
+                    </div>
+                </div>
+                <div class="date-navigator"><button id="btnPrevMonth" class="btn btn-sm"> &lt;&lt; </button><button id="btnPrevDay" class="btn btn-sm"> &lt; </button><input type="date" id="viewDate"><button id="btnNextDay" class="btn btn-sm"> &gt; </button><button id="btnNextMonth" class="btn btn-sm"> &gt;&gt; </button></div>
+            </div>
+            <div id="doctorFilter" class="btn-group doctor-filter"></div>
+            <h3 id="listTitle">今日掛號列表</h3>
+            <div id="appointmentListContainer"></div>
+        </main>
+    </div>
+    <script type="module" src="/counter_script.js"></script>
+</body>
+</html>

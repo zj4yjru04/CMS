@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診間 - v65.1</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module">
+        import { protectPage } from './auth_guard.js';
+        protectPage('doctor'); // 此頁面需要 'doctor' 角色
+    </script>
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="v10-control-panel">
+                <div id="doctorFilter" class="btn-group doctor-filter"></div>
+                <div class="date-navigator"><button id="btnPrevMonth" class="btn btn-sm"> &lt;&lt; </button><button id="btnPrevDay" class="btn btn-sm"> &lt; </button><input type="date" id="viewDate"><button id="btnNextDay" class="btn btn-sm"> &gt; </button><button id="btnNextMonth" class="btn btn-sm"> &gt;&gt; </button></div>
+            </div>
+            <div class="table-wrapper"><table><thead><tr><th>序號</th><th>姓名</th><th>狀態</th><th>等候時間</th><th>操作</th></tr></thead><tbody id="doctorPatientList"></tbody></table></div>
+        </main>
+    </div>
+    <script type="module" src="/doctor_script.js"></script>
+</body>
+</html>

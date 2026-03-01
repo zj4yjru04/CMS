@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電子病歷 - v55.0</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="emr-header v55">
+            <span class="emr-header-title">病歷</span>
+            <h1 class="emr-patient-name">
+                <a href="#" id="patientNameLink">載入中...</a>
+            </h1>
+        </header>
+        <div id="patientInfoHeader" class="patient-info-header"></div>
+        <main>
+            <div id="patientSummary" class="patient-summary"><p class="placeholder-text">載入病患資料中...</p></div>
+            <div class="emr-grid"><div class="form-section"><label for="chiefComplaint">主訴 / 現病史</label><textarea id="chiefComplaint" rows="5"></textarea></div><div class="form-section"><label for="fourExaminations">四診紀錄 (望聞問切)</label><textarea id="fourExaminations" rows="5"></textarea></div><div class="form-section"><label for="diagnosis">診斷</label><textarea id="diagnosis" rows="3"></textarea></div><div class="form-section"><label for="treatment">處方 / 治療</label><textarea id="treatment" rows="8"></textarea></div></div>
+            <div class="info-actions">
+                <button id="saveEmrBtn" class="btn btn-secondary">儲存本次病歷</button>
+                <button id="saveAndFinishBtn" class="btn btn-primary">儲存病歷並完成看診</button>
+            </div>
+            <div id="emrHistorySection" style="margin-top: 2rem;"><h3>歷史病歷參考</h3><div class="table-wrapper"><table><thead><tr><th>看診日期</th><th>主訴</th><th>診斷</th></tr></thead><tbody id="emrHistory"></tbody></table></div></div>
+        </main>
+    </div>
+    <script type="module" src="/emr_script.js"></script>
+</body>
+</html>

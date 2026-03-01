@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>診所系統登入 - v67.5</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4A90E2"/>
+    <link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body>
+    <div id="app">
+        <div class="container login-container">
+            <header>
+                <img src="/icon.png" alt="診所 Logo" class="logo">
+                <h1>診所管理系統</h1>
+            </header>
+            <main>
+                <form id="loginForm" class="form-layout">
+                    <p id="errorMessage" class="error-message" style="display: none; color: red; text-align: center;"></p>
+                    <div class="form-group">
+                        <label for="username">帳號</label>
+                        <input type="text" id="username" name="username" placeholder="請輸入您的帳號" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密碼</label>
+                        <input type="password" id="password" name="password" placeholder="請輸入您的密碼" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">登入</button>
+                </form>
+                <div class="divider"></div>
+                <a href="/patient.html" class="btn btn-secondary full-width">我是病患 (線上預約掛號)</a>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="/index_script.js"></script>
+</body>
+</html>

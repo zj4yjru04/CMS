@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上掛號 - 病人端</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header><a href="/index.html" class="back-link" id="backToIndexBtn">&larr; 返回首頁</a><h1>線上預約掛號</h1></header>
+        <main>
+            <form id="bookingForm" class="form-layout">
+                <input type="hidden" id="department" name="department" required>
+                <input type="hidden" id="doctor" name="doctor" required>
+                <input type="hidden" id="session" name="session" required>
+                <div class="form-group"><label for="bookingDate">1. 選擇日期</label><input type="date" id="bookingDate" name="bookingDate" required></div>
+                <div class="form-group"><label>2. 選擇科別</label><div id="departmentGroup" class="btn-group"><button type="button" class="btn" data-value="中醫內科">中醫內科</button><button type="button" class="btn" data-value="傷科">傷科</button></div></div>
+                <div class="form-group"><label>3. 選擇醫師</label><div id="doctorGroup" class="btn-group"><p class="placeholder-text">請先選擇科別</p></div></div>
+                <div class="form-group"><label>4. 選擇時段</label><div id="sessionGroup" class="btn-group"><button type="button" class="btn" data-value="上午">上午 (09-12)</button><button type="button" class="btn" data-value="下午">下午 (14-17)</button><button type="button" class="btn" data-value="晚上">晚上 (18-21)</button></div></div>
+                <fieldset><legend>5. 填寫基本資料</legend>
+                    <div class="form-group"><label for="patientName">姓名</label><input type="text" id="patientName" name="patientName" placeholder="請輸入您的姓名" required></div>
+                    <div class="form-group"><label for="phone">手機號碼</label><input type="tel" id="phone" name="phone" placeholder="例如 0912345678" required></div>
+                    <div class="form-group"><label for="idNumber">身分證號</label><input type="text" id="idNumber" name="idNumber" placeholder="例如 A123456789" required></div>
+                    <div class="form-group"><label for="email">電子郵件 (Email)</label><input type="email" id="email" name="email" placeholder="方便接收掛號提醒" required></div>
+                </fieldset>
+                <button type="submit" class="btn btn-primary">確認送出</button>
+            </form>
+            <div id="successMessage" class="success-message" style="display: none;">
+                <h2>✅ 預約請求已送出！</h2>
+                <p>請等候診所人員審核，結果將以簡訊或Email通知。</p>
+                <a href="/patient.html" class="btn">繼續掛號</a>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/patient_script.js"></script>
+</body>
+</html>
